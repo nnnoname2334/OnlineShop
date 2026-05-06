@@ -61,7 +61,10 @@ namespace OnlineShop.Data
         public Product Product { get; set; }
         public int Quantity { get; set; }
 
-        // Сумма по этой позиции (цена × количество)
-        public decimal TotalPrice => Product.Price * Quantity;
+        // Меняем => на get { } - это исправляет ошибку привязки WPF
+        public decimal TotalPrice
+        {
+            get { return Product.Price * Quantity; }
+        }
     }
 }

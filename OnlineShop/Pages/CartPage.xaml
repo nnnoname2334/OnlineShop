@@ -1,0 +1,151 @@
+﻿<Page x:Class="OnlineShop.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Корзина"
+      Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <!-- Шапка -->
+            <RowDefinition Height="*"/>
+            <!-- Список товаров -->
+            <RowDefinition Height="80"/>
+            <!-- Итог и кнопка -->
+        </Grid.RowDefinitions>
+
+        <!-- ШАПКА -->
+        <Border Grid.Row="0" Background="#2196F3">
+            <Grid Margin="20,0">
+                <!-- Кнопка назад -->
+                <Button Content="← Назад"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Padding="15,8"
+                        FontSize="14"
+                        Background="White"
+                        Foreground="#2196F3"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BackButton_Click"/>
+
+                <TextBlock Text="🛒 Корзина"
+                           FontSize="24" FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- СПИСОК ТОВАРОВ В КОРЗИНЕ -->
+        <ScrollViewer Grid.Row="1" Margin="20">
+            <StackPanel>
+                <!-- Сообщение если корзина пуста -->
+                <TextBlock x:Name="EmptyLabel"
+                           Text="Корзина пуста 😔"
+                           FontSize="20"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           Margin="0,50,0,0"
+                           Visibility="Collapsed"/>
+
+                <!-- Список товаров -->
+                <ItemsControl x:Name="CartList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White"
+                                    CornerRadius="10"
+                                    Margin="0,5"
+                                    Padding="15"
+                                    BorderBrush="#E0E0E0"
+                                    BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <!-- Название -->
+                                        <ColumnDefinition Width="80"/>
+                                        <!-- Кол-во -->
+                                        <ColumnDefinition Width="100"/>
+                                        <!-- Сумма -->
+                                        <ColumnDefinition Width="40"/>
+                                        <!-- Удалить -->
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Название товара -->
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Product.Name}"
+                                                   FontWeight="Bold" FontSize="14"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock FontSize="12" Foreground="Gray">
+                                            <Run Text="{Binding Product.Price, StringFormat={}{0:N0}}"/>
+                                            <Run Text=" ₽ за шт."/>
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <!-- Количество -->
+                                    <TextBlock Grid.Column="1"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontSize="14">
+                                        <Run Text="{Binding Quantity}"/>
+                                        <Run Text=" шт."/>
+                                    </TextBlock>
+
+                                    <!-- Сумма по позиции -->
+                                    <TextBlock Grid.Column="2"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="14"
+                                               Foreground="#2196F3">
+                                        <Run Text="{Binding TotalPrice, StringFormat={}{0:N0}}"/>
+                                        <Run Text=" ₽"/>
+                                    </TextBlock>
+
+                                    <!-- Кнопка удалить -->
+                                    <Button Grid.Column="3"
+                                            Content="✕"
+                                            FontSize="16"
+                                            Foreground="Red"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Tag="{Binding}"
+                                            Click="RemoveItem_Click"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ИТОГ И КНОПКА ОФОРМИТЬ -->
+        <Border Grid.Row="2" Background="White"
+                BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+            <Grid Margin="20,0">
+                <!-- Итоговая сумма -->
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <TextBlock Text="Итого: " FontSize="18" FontWeight="Bold"/>
+                    <TextBlock x:Name="TotalLabel"
+                               FontSize="18" FontWeight="Bold"
+                               Foreground="#2196F3"/>
+                </StackPanel>
+
+                <!-- Кнопка оформить заказ -->
+                <Button Content="Оформить заказ →"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Padding="20,10"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Background="#4CAF50"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="CheckoutButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
