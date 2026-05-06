@@ -1,17 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Data.Entity;
 using System.Windows;
+using OnlineShop.Data;
 
 namespace OnlineShop
 {
-    /// <summary>
-    /// Логика взаимодействия для App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            // Говорим EF: при первом запуске создай БД и заполни товарами
+            Database.SetInitializer(new DbInitializer());
+
+            // Проверяем подключение к БД сразу при старте
+            using (var db = new AppDbContext())
+            {
+                db.Database.Initialize(force: false);
+            }
+        }
     }
 }
